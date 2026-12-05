@@ -197,7 +197,10 @@ def platform_drift(games):
         last = median(ds[half:])
         if first > 0:
             ratios.append(last / first)
-    if not ratios:
+    if len(ratios) < 5:
+        # Too few big games to read the platform drift from (the brief
+        # example has one): a single game's ratio is noise, not a week
+        # kind. Fall back to neutral instead of trusting it.
         return 1.0
     return median(ratios)
 
